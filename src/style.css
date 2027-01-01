@@ -107,3 +107,26 @@ header{box-shadow:0 2px 18px #713b630c}
 .rec-add{margin-top:auto;display:flex;gap:5px;align-items:center;justify-content:center;min-height:37px;padding:7px;border:1px solid var(--border);border-radius:9px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:700}.rec-add:hover:not(:disabled){border-color:var(--accent)}
 @media(max-width:760px){.recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.recommendation-grid{grid-template-columns:1fr}.recommendation{display:grid;grid-template-columns:90px 1fr;gap:10px}.rec-cover{grid-row:span 2;min-height:135px;padding:9px}.rec-cover span{font-size:13px}.rec-add{grid-column:2}}
+
+/* Powder pink: a single pale base with neutral contrast and subtle tonal borders. */
+:root:not(.dark){--bg:#faf2f7;--panel:#faf2f7;--input:#faf2f7;--soft:#faf2f7;--border:#e7d6e0;--accent:#76556a;--muted:#776572;color:#402f3b}
+:root:not(.dark) .app-surface{background:#faf2f7}
+:root:not(.dark) .hero{background:#faf2f7;color:#402f3b;border-color:#e7d6e0;box-shadow:0 10px 35px #8c647b10}
+:root:not(.dark) .hero::before{background:none}
+:root:not(.dark) .hero .eyebrow,:root:not(.dark) .hero h1 em{color:#76556a}
+:root:not(.dark) .hero-description{color:#776572}
+:root:not(.dark) .hero-button,:root:not(.dark) .hero-secondary,:root:not(.dark) .primary{background:#faf2f7;color:#513747;border:1px solid #bba0b0}
+:root:not(.dark) .hero-button:hover,:root:not(.dark) .hero-secondary:hover,:root:not(.dark) .primary:hover:not(:disabled){background:#f2e3ed}
+:root:not(.dark) .brand{background:#faf2f7;color:#76556a;border:1px solid #d9c3d0}
+:root:not(.dark) .hero-art picture{border-color:#e7d6e0;box-shadow:0 10px 24px #8c647b15}
+:root:not(.dark) .hero-glow{background:#faf2f7}
+:root:not(.dark) .art-label{background:#faf2f7e6;color:#634c5c;border-color:#e7d6e0}
+:root:not(.dark) .art-label>span{background:#a6869b;box-shadow:none}
+:root:not(.dark) .stat-icon{background:#faf2f7;color:#76556a;border:1px solid #e7d6e0}
+:root:not(.dark) .progress-panel{background:#faf2f7;color:#402f3b;border:1px solid #e7d6e0;box-shadow:0 3px 12px #703b6609}
+:root:not(.dark) .track,:root:not(.dark) .goal-track{background:#e7d6e0}
+:root:not(.dark) .track>div,:root:not(.dark) .goal-track>div{background:#9a798e}
+:root:not(.dark) .book-cover,:root:not(.dark) .rec-cover{background:#faf2f7;color:#76556a;border:1px solid #d9c3d0;box-shadow:inset 5px 0 #d9c3d050}
+:root:not(.dark) .book-cover::after,:root:not(.dark) .rec-cover::after{border-color:#d9c3d0}
+:root:not(.dark) .filters .active,:root:not(.dark) .layout-toggle button[aria-pressed=true],:root:not(.dark) .status.finished,:root:not(.dark) .genre-tabs button.chosen{background:#f0e0ea;color:#62465a;border-color:#cdb4c3}
+:root:not(.dark) .toast{background:#faf2f7;color:#513747;border:1px solid #bba0b0}
