@@ -23,3 +23,7 @@
 - server/index.js: local server and static frontend
 - api/index.js + vercel.json: deployment entry and API routing
 - tests/api.test.js: integration checks
+
+## Added experience features
+
+The next-read picker selects a random unread book; no API mutation is needed. Sort and shelf/list toggle derive from server-loaded books. The reading goal and animation preference are device-local display settings. Export uses a browser-generated JSON download. Original lightweight GIFs are bundled with the frontend, and users can pause animations or use reduced-motion preferences.

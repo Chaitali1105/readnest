@@ -22,9 +22,16 @@ npm run build
 
 Add a title and author, mark books read or unread, delete with confirmation, filter all/unread/read, search by title or author, see reading counts and progress, and switch light/dark mode. Blank and whitespace-only titles are rejected independently in the browser and server. Errors and empty/loading states are visible.
 
+### Extra features
+
+- A next-read picker randomly chooses one unread book; it avoids the previous suggestion when another is available.
+- A personal reading goal (5–50 finished books) and live progress indicator keep the collection motivating. The goal, theme and animation preference are saved locally on the current browser.
+- Sort by title, author or addition date, switch between a compact list and illustrated shelf, and export the complete list as JSON.
+- Original animated reading-room and fluttering-book GIFs, book-completion celebration and reduced-motion support. The assets are bundled locally; the animation source is in scripts/generate-art.py (optional Pillow dependency to regenerate them).
+
 ## How it works
 
-React + TypeScript and Tailwind CSS handle the UI. Express provides a JSON REST API. The store abstraction supports the local JSON file, PostgreSQL (including Supabase) via DATABASE_URL, or a private Vercel Blob JSON file via BLOB_READ_WRITE_TOKEN. Only the theme preference uses browser storage; all books are stored by the server. The local store serializes changes and atomically replaces its file; PostgreSQL uses parameterized SQL; the Blob adapter uses ETag conditional writes and retries conflicts.
+React + TypeScript and Tailwind CSS handle the UI. Express provides a JSON REST API. The store abstraction supports the local JSON file, PostgreSQL (including Supabase) via DATABASE_URL, or a private Vercel Blob JSON file via BLOB_READ_WRITE_TOKEN. Only theme, reading goal and animation preferences use browser storage; all books are stored by the server. The local store serializes changes and atomically replaces its file; PostgreSQL uses parameterized SQL; the Blob adapter uses ETag conditional writes and retries conflicts.
 
 ### API
 
@@ -51,7 +58,7 @@ The included Node integration test runs a real Express server with an isolated t
 
 ## AI disclosure
 
-I used OpenAI ChatGPT/Codex to assist with architecture, UI design, implementation, documentation, automated tests and deployment preparation. The generated code is available here for review. I will review the implementation and be prepared to explain and modify it during the assessment.
+I used OpenAI ChatGPT/Codex to assist with architecture, UI design, implementation, original programmatic animation artwork, documentation, automated tests and deployment preparation. The generated code is available here for review. I will review the implementation and be prepared to explain and modify it during the assessment.
 
 ## Next steps
 
