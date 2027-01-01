@@ -47,21 +47,30 @@ export function postgresStore(connectionString) {
   };
 }
 // Private cloud JSON file; conditional writes prevent lost updates across functions.
-export function blobStore() {
+export function blobStore({readBlob=get,writeBlob=put}={}) {
   const path = 'reading-list.json';
+  // A warm instance can skip one round trip when it already has a recent snapshot.
+  // GET still reads fresh data; every cached write is guarded by its ETag.
+  let recent;
   async function snapshot() {
-    const result = await get(path, {access:'private',useCache:false});
-    if (!result) return {books:[],etag:null};
-    return {books:await new Response(result.stream).json(),etag:result.blob.etag};
+    const result = await readBlob(path, {access:'private',useCache:false});
+    const value = result ? {books:await new Response(result.stream).json(),etag:result.blob.etag} : {books:[],etag:null};
+    recent={...value,at:Date.now()};
+    return value;
   }
   async function change(fn) {
     for (let i=0;i<5;i++) {
-      const {books,etag}=await snapshot();
+      const base=i===0&&recent?.etag&&Date.now()-recent.at<30000?recent:await snapshot();
+      const {etag}=base;
+      // Never mutate the cached array or its book objects before a successful write.
+      const books=base.books.map(b=>({...b}));
       const result=fn(books);
       try {
-        await put(path,JSON.stringify(books),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,...(etag?{ifMatch:etag}:{})});
+        const saved=await writeBlob(path,JSON.stringify(books),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:!!etag,...(etag?{ifMatch:etag}:{})});
+        recent={books,etag:saved.etag,at:Date.now()};
         return result;
       } catch(error) {
+        recent=undefined;
         // First-write collision or an ETag conflict: retry from current storage.
         if (!(error instanceof BlobPreconditionFailedError) && (etag || !/already exists/i.test(error.message))) throw error;
       }

@@ -24,6 +24,8 @@ Add a title and author, mark books read or unread, delete with confirmation, fil
 
 ### Extra features
 
+- Browse 24 curated recommendations across eight genres, with one-click addition and a saved-book indicator. No external recommendation service or API key is required.
+- New books appear immediately with a saving indicator while the server confirms the write; failed saves remove the temporary row and preserve manual form input.
 - A next-read picker randomly chooses one unread book; it avoids the previous suggestion when another is available.
 - A personal reading goal (5–50 finished books) and live progress indicator keep the collection motivating. The goal, theme and animation preference are saved locally on the current browser.
 - Sort by title, author or addition date, switch between a compact list and illustrated shelf, and export the complete list as JSON.
@@ -31,7 +33,7 @@ Add a title and author, mark books read or unread, delete with confirmation, fil
 
 ## How it works
 
-React + TypeScript and Tailwind CSS handle the UI. Express provides a JSON REST API. The store abstraction supports the local JSON file, PostgreSQL (including Supabase) via DATABASE_URL, or a private Vercel Blob JSON file via BLOB_READ_WRITE_TOKEN. Only theme, reading goal and animation preferences use browser storage; all books are stored by the server. The local store serializes changes and atomically replaces its file; PostgreSQL uses parameterized SQL; the Blob adapter uses ETag conditional writes and retries conflicts.
+React + TypeScript and Tailwind CSS handle the UI. Express provides a JSON REST API. The store abstraction supports the local JSON file, PostgreSQL (including Supabase) via DATABASE_URL, or a private Vercel Blob JSON file via BLOB_READ_WRITE_TOKEN. Only theme, reading goal and animation preferences use browser storage; all books are stored by the server. The local store serializes changes and atomically replaces its file; PostgreSQL uses parameterized SQL; the Blob adapter uses ETag conditional writes and retries conflicts. A short-lived warm-instance snapshot may avoid an additional storage read on writes; reads still fetch current data.
 
 ### API
 
@@ -54,7 +56,7 @@ On a traditional single-instance Node host, npm run build && npm start serves bo
 
 ## Tests
 
-The included Node integration test runs a real Express server with an isolated temporary JSON file. It checks create/list, missing and whitespace title, author validation, length validation, read/unread, unread filtering, restart persistence, delete, and missing IDs.
+The included Node integration test runs a real Express server with an isolated temporary JSON file. It checks create/list, missing and whitespace title, author validation, length validation, read/unread, unread filtering, restart persistence, delete, and missing IDs. A second test checks the Blob write optimization and simulated concurrent-write conflict recovery.
 
 ## AI disclosure
 
@@ -63,6 +65,6 @@ I used OpenAI ChatGPT/Codex to assist with architecture, UI design, implementati
 ## Next steps
 
 - Introduce authentication and per-user lists; this assessment intentionally provides a shared demo list.
-- Add edit-book functionality, sorting, pagination and optional book cover metadata.
+- Add edit-book functionality, pagination and optional book cover metadata.
 - Add frontend end-to-end tests, rate limits and basic observability.
 - Move to a relational database for larger collections and multi-user usage if using the JSON store.
